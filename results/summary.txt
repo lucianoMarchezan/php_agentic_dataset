@@ -1,0 +1,26 @@
+Repos analysed: 100
+
+Q1 (Alireza)  Instruction files
+  repos with >=1 instruction file: 62
+  repos where ANY instruction file mention dependency-management terms (strict): 41
+  repos where the DEFAULT agent file mentions them: 35
+  repos whose instruction files mention package-manager commands (loose): 47
+  see default_agent_file_lines.csv for what it says
+
+Q2 (Madjda)  Package managers (excluding docker and github-actions as tools)
+  repos with Docker files: 58
+  distribution of #managers per repo (manifest files): 0: 1, 1: 48, 2: 34, 3: 14, 4: 2, 7: 1
+  distribution incl. managers run inside Dockerfiles (apt, apk, composer, npm...): 1: 38, 2: 25, 3: 23, 4: 6, 5: 6, 6: 1, 8: 1
+  repos where Dockerfiles run a package manager: 42
+  repos per manager: composer: 98, npm: 51, pip: 8, go: 4, bun: 2, cargo: 2, pnpm: 2, bundler: 2, maven/gradle: 2, yarn: 2
+
+Q3 (Yogya)  Keeping dependencies up to date
+  Renovate: 9   Dependabot: 54
+  repos with an agent-authored commit on a dependency/manifest file since the cut-off: 31
+  ...by package manager (repos): composer: 25, github-actions: 12, npm: 10, docker: 7, bun: 1, pnpm: 1, pip: 1
+
+Q4  PHP2Shell
+  repos declaring a PHP runtime (meeting notes: 36): 90
+  repos with an agent-authored commit on composer.json/composer.lock since the cut-off: 25
+  of those declaring a PHP runtime, with an agent-authored commit on PHP-related files (composer/Docker/CI/.php-version): 26
+  note: meeting notes list 7 commits; compare with agent_commits.csv (php_related = true)

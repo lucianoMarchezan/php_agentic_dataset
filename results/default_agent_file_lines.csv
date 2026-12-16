@@ -1,0 +1,133 @@
+﻿repo,file,line_no,text
+coollabsio/coolify,AGENTS.md,194,1. Starts a local Playwright server (`node node_modules/.bin/playwright run-server`) and launches a **headless Chromium** from `~/.cache/ms-playwright` (install once with `npm install && npx playwright install chromium`).
+coollabsio/coolify,AGENTS.md,448,"- PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package."
+coollabsio/coolify,AGENTS.md,449,- JS packages: check `package.json` for the installed versions.
+coollabsio/coolify,AGENTS.md,468,- Do not change the application's dependencies without approval.
+coollabsio/coolify,AGENTS.md,621,"- Read the `testing-best-practices` skill for guidance on coverage, naming, structure, dependency isolation, and review."
+nextcloud/server,AGENTS.md,29,- Verify all dependencies against actual package registries before suggesting them. Do not use hallucinated or unverified package names.
+nextcloud/server,AGENTS.md,116,"- Manually verify all access control logic, authentication patterns, and dependency names - AI tools are known to hallucinate package names and reproduce vulnerable patterns."
+filamentphp/filament,AGENTS.md,25,"Classic and Neo share the PHP/Composer installer, `.agents/toolchain laravel-php`. Their dependency installs, checks, and demos stay separate."
+bagisto/bagisto,AGENTS.md,38,composer install                # Install PHP dependencies
+bagisto/bagisto,AGENTS.md,68,npm install
+bagisto/bagisto,AGENTS.md,81,cd packages/Webkul/Admin && npm install && npm run build      # Admin production build
+bagisto/bagisto,AGENTS.md,82,cd packages/Webkul/Shop && npm install && npm run build       # Shop production build
+bagisto/bagisto,AGENTS.md,83,cd packages/Webkul/Installer && npm install && npm run build  # Installer production build
+bagisto/bagisto,AGENTS.md,158,"- `vendor/`, `node_modules/`, `composer.lock`, `package-lock.json`"
+bagisto/bagisto,AGENTS.md,169,- **Do not add/remove composer dependencies without approval.**
+monicahq/monica,.claude/CLAUDE.md,180,"- PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package."
+monicahq/monica,.claude/CLAUDE.md,181,- JS packages: check `package.json` for the installed versions.
+monicahq/monica,.claude/CLAUDE.md,200,- Do not change the application's dependencies without approval.
+monicahq/monica,.claude/CLAUDE.md,318,"- Read the `testing-best-practices` skill for guidance on coverage, naming, structure, dependency isolation, and review."
+krayin/laravel-crm,AGENTS.md,52,topmost unreleased version heading. Never invent a `#PR` number and never bump
+krayin/laravel-crm,AGENTS.md,62,composer install            # install PHP dependencies
+livewire/livewire,CLAUDE.md,29,"Run `composer setup` to install all dependencies (PHP, JS, ChromeDriver)."
+livewire/livewire,CLAUDE.md,61,## Bumping Alpine (optional)
+livewire/livewire,CLAUDE.md,63,If you need to update the Alpine.js dependency before a release:
+livewire/livewire,CLAUDE.md,66,npm run bump-alpine
+livewire/livewire,CLAUDE.md,69,Then commit the updated `package.json` and `package-lock.json`.
+sebastianbergmann/phpunit,tools/.php-scoper/vendor/humbug/php-scoper/AGENTS.md,11,"- Install dependencies with `make vendor`, not `composer install` (it requires `COMPOSER_ROOT_VERSION` to be set)."
+koel/koel,AGENTS.md,9,"This is a Laravel application. Read `composer.json` and `package.json` for the exact package versions in use, and abide by them."
+koel/koel,AGENTS.md,21,- Do not change the application's dependencies without approval.
+koel/koel,AGENTS.md,293,"- **Always use dependency injection when it is possible. Reaching for `app()` / `resolve()` to pull a class out of the container is a code smell** — the only routine exception is integration tests. Laravel builds controllers, commands, jobs, listeners, middleware, rules, observers registered via `#["
+koel/koel,AGENTS.md,316,"- To release a new version, run `php artisan koel:release` (interactive) or `php artisan koel:release {patch|minor|major|vX.Y.Z}`. The command handles the version bump, commit, tag, `latest` tag move, and `release` branch sync."
+koel/koel,AGENTS.md,317,"- Do not bump `.version`, create release tags, or move the `latest` tag manually — always use `php artisan koel:release`."
+koel/koel,AGENTS.md,333,"- Never resort to `ReflectionClass` / `ReflectionProperty` / `ReflectionMethod` in tests to peek at private state, instantiate classes with private constructors, or invoke private methods. If a test ""needs"" reflection, the smell is the test or the code: the production class should expose what's nece"
+koel/koel,AGENTS.md,376,- `vp test` runs the built-in test command; `vp run test` runs the `test` script from package.json
+grokability/snipe-it,AGENTS.md,111,"This application is a Laravel application that MUST run on PHP 8.2 through 8.5. `composer.json` requires `""php"": ""^8.2""` and `config.platform.php = ""8.2""` keeps the lockfile 8.2-compatible, so never use syntax or APIs that require PHP 8.3+. Always use the APIs that match the installed major version "
+grokability/snipe-it,AGENTS.md,114,"- PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package."
+grokability/snipe-it,AGENTS.md,115,- JS packages: check `package.json` for the installed versions.
+grokability/snipe-it,AGENTS.md,134,- Do not change the application's dependencies without approval.
+Qloapps/QloApps,AGENTS.md,21,Install dependencies:
+Qloapps/QloApps,AGENTS.md,215,- Changing dependencies
+Intervention/image,AGENTS.md,13,The project uses Composer to manage dependencies. These dependencies are installed automatically when using the Docker development environment.
+aureuserp/aureuserp,AGENTS.md,45,- Do not change the application's dependencies without approval.
+Leantime/leantime,CLAUDE.md,36,"### 6. JavaScript Architecture (Outdated, Needs Componentization)"
+Leantime/leantime,CLAUDE.md,62,# Install dependencies
+Leantime/leantime,CLAUDE.md,78,make install-deps-dev    # Install development dependencies
+Leantime/leantime,CLAUDE.md,79,make install-deps        # Install production dependencies
+Leantime/leantime,CLAUDE.md,630,"dependency is a product decision. Ask Marcel first and write the answer under ""Decisions"" in the"
+Leantime/leantime,CLAUDE.md,640,"`public/dist/`, lockfiles). Over 500, the description says why. Over 1,000 needs Marcel's"
+Leantime/leantime,CLAUDE.md,649,seed change goes into both paths. Register the update in `$dbUpdates` and bump
+Leantime/leantime,CLAUDE.md,731,"- If tests are legitimately outdated, update them as part of the task"
+Leantime/leantime,CLAUDE.md,824,"- Plugins declare the Leantime versions they support in composer.json: `""extra"": {""leantime"": {""requires"": "">=3.12 <4.0""}}` (Composer constraint, checked with composer/semver). Plugins that declare nothing count as `>=3.0 <4.0` (`PluginCompatibility::UNDECLARED_RANGE`)."
+Leantime/leantime,CLAUDE.md,834,- Implement a more robust dependency management system
+unopim/unopim,.github/copilot-instructions.md,159,Laravel Boost is already a dev dependency — set it up with:
+mautic/mautic,AGENTS.md,117,- Removed: MauticFactory (use dependency injection)
+nextcloud/all-in-one,AGENTS.md,29,- Verify all dependencies against actual package registries before suggesting them. Do not use hallucinated or unverified package names.
+nextcloud/all-in-one,AGENTS.md,115,"- Manually verify all access control logic, authentication patterns, and dependency names - AI tools are known to hallucinate package names and reproduce vulnerable patterns."
+woocommerce/woocommerce,AGENTS.md,58,"- `plugins/woocommerce/src/` - Modern PHP with dependency injection, PSR-4 autoloading"
+woocommerce/woocommerce,AGENTS.md,66,**Dependency Injection:**
+woocommerce/woocommerce,AGENTS.md,69,- Dependencies injected via `init()` method
+woocommerce/woocommerce,AGENTS.md,200,"**Registered script and style handles are public contracts.** Third-party code enqueues WooCommerce handles and lists them as dependencies, including handles that were only ever registered incidentally. Renaming a handle breaks those consumers. To rename with a compatibility window, register the leg"
+woocommerce/woocommerce,AGENTS.md,202,"**Do not assume global state.** Code can run in admin, REST, CLI, cron, webhook, and front-end contexts, and not all of them set the globals a front-end request does (`$post`, `$wp_query`, an initialized session or cart). A newly introduced read of a global, or of `WC()->…` state, in a path reachabl"
+woocommerce/woocommerce,AGENTS.md,267,pnpm install --frozen-lockfile
+woocommerce/woocommerce,AGENTS.md,295,"`@woocommerce/theme-cli` provides the `wp-env` command, dependency, and shared configuration at `tools/theme-cli/.wp-env.json`."
+woocommerce/woocommerce,AGENTS.md,372,- Some dependencies shared across packages
+woocommerce/woocommerce,AGENTS.md,374,"**Dependency changes and `pnpm-lock.yaml`.** Adding, updating or removing a dependency can make pnpm rewrite unrelated lockfile lines. Before committing a lockfile change, follow ""Dependency Changes"" in `.ai/skills/woocommerce-dev-cycle/code-quality.md`; it says when to trim the diff to your entries"
+woocommerce/woocommerce,AGENTS.md,378,**Why two code styles?** The `plugins/woocommerce/includes/` directory predates modern PHP practices. New code uses PSR-4 and dependency injection in `plugins/woocommerce/src/`.
+rectorphp/rector,vendor/entropy/entropy/CLAUDE.md,22,vendor/bin/composer-dependency-analyser     # unused/shadow dependencies (config: composer-dependency-analyser.php)
+doctrine/dbal,AGENTS.md,5,`.doctrine-project.json` lists the release branches and their status. Each status names the branch of a semver release:
+doctrine/dbal,AGENTS.md,41,"- Install dependencies with `composer update`, not `composer install`, including after switching to another release branch. The lock file isn't committed, and the release branches require different dependencies."
+owncloud/core,AGENTS.md,24,- `composer.json` - PHP dependencies
+owncloud/core,AGENTS.md,41,# Build (install all dependencies)
+owncloud/core,AGENTS.md,68,"- Do not introduce new **copyleft-licensed dependencies** (GPL, AGPL, LGPL, MPL) without explicit discussion in an issue first. This is especially important for repos migrating to Apache 2.0."
+owncloud/core,AGENTS.md,69,- Do not introduce new dependencies without discussion in an issue first
+owncloud/core,AGENTS.md,72,"- This is a large, complex codebase with many interdependencies"
+owncloud/core,AGENTS.md,82,### Dependency Management
+owncloud/core,AGENTS.md,83,- Dependabot is configured for automated dependency updates.
+owncloud/core,AGENTS.md,84,- Review and merge Dependabot PRs as part of regular maintenance.
+owncloud/core,AGENTS.md,85,- Do not introduce new dependencies without discussion in an issue first.
+Sylius/Sylius,AGENTS.md,66,- Run `composer install` to install PHP dependencies
+Sylius/Sylius,AGENTS.md,70,- Run `yarn install` to install JavaScript dependencies
+Sylius/Sylius,AGENTS.md,155,"- **Wrong namespace**: Components have no Symfony dependency, Bundles can"
+opencart/opencart,.github/copilot-instructions.md,149,# Install dependencies
+Dolibarr/dolibarr,.agents/AGENTS.md,18,- Do not introduce external dependencies without validation
+Dolibarr/dolibarr,.agents/AGENTS.md,292,"- Add external dependencies (Composer packages, JS libraries) without prior validation"
+openmediavault/openmediavault,AGENTS.md,28,"| Dependency Management | Composer (PHP), npm (JS) |"
+openmediavault/openmediavault,AGENTS.md,56,# Install UI dependencies
+elementor/elementor,AGENTS.md,5,**Source of truth:** root [package.json](package.json) scripts (and [composer.json](composer.json) for PHPUnit). Prefer named scripts over raw `npm ci` / `composer` chains.
+elementor/elementor,AGENTS.md,31,### 1. Install dependencies
+elementor/elementor,AGENTS.md,157,"- Hosts without PHP: run `npm run start` once where PHP is available, or build assets another way; for ongoing edits use `npm run watch:assets` (skips `composer:no-dev`). Run `ddev composer install` inside DDEV when PHP dependencies are needed in the container."
+elementor/elementor,AGENTS.md,164,"`SKIP_CONFIRMATION=true npm run env:setup` installs deps, builds, downloads Hello Elementor, runs `start-local-server` (8888 **and** 8889), then `test:setup:playwright`. Do not start only 8888 and then run `test:setup:playwright` alone — [package.json](package.json) expects both ports. Admin: http:/"
+elementor/elementor,AGENTS.md,214,- Prefer package.json script names; do not invent ad-hoc install/build chains.
+elementor/elementor,AGENTS.md,217,- `composer install` post-install can run php-scoper (Twig prefixing); dev dependency `humbug/php-scoper` must be present for a full dev install.
+elementor/elementor,AGENTS.md,218,"- For a production-like plugin tree under `./build`, many flows use `composer install --no-scripts --no-dev` first, then `npm run build`. Restore dev dependencies afterward with `composer install`."
+elementor/elementor,AGENTS.md,219,"- The build runs on Vite/Rolldown (see [scripts/vite/README.md](scripts/vite/README.md)). Grunt and Webpack are gone, but Babel is still in the pipeline for ES5 downleveling, and `webpack` remains a devDependency because the published plugins under `packages/packages/tools/` declare it as a peer."
+elementor/elementor,AGENTS.md,220,- [package.json](package.json) `engines` and `.nvmrc` define the Node version; keep them aligned.
+mongodb/laravel-mongodb,AGENTS.md,39,prefer a change in Laravel or in a dependency when that unblocks a faithful implementation.
+mongodb/laravel-mongodb,AGENTS.md,95,"Then run `composer install`, or `docker compose run app` to install the dependencies and run the"
+mongodb/laravel-mongodb,AGENTS.md,162,- Keep backwards compatibility: the package follows SemVer. The supported Laravel versions are the
+mongodb/laravel-mongodb,AGENTS.md,171,"1. Backwards compatibility. The package follows SemVer, and the documented behaviour is the public"
+mongodb/laravel-mongodb,AGENTS.md,200,"workaround, or the upstream fix in Laravel or a dependency."
+humhub/humhub,CLAUDE.md,94,Every PR must include a changelog entry. In this core repo the changelog is `CHANGELOG.md` at the repository **root** (external modules use `docs/CHANGELOG.md`). Add a bullet under the `X.Y.Z (Unreleased)` section of the branch's own release line (open one at the top if the branch has no section of 
+humhub/humhub,CLAUDE.md,175,"5. Determine needed changes: event references, class imports, method calls, `module.json` version bump"
+humhub/humhub,CLAUDE.md,185,`humhub/module-coding-standards` is a Composer dev-dependency in all modules. It provides:
+MISP/MISP,CLAUDE.md,13,### PHP Dependencies
+larastan/larastan,AGENTS.md,20,the installed dependency. A separate `phpstan-src` checkout or the online API
+larastan/larastan,AGENTS.md,86,constructor dependency. Consult the
+larastan/larastan,AGENTS.md,103,[attribute services](https://phpstan.org/developing-extensions/dependency-injection-configuration#attribute-services).
+larastan/larastan,AGENTS.md,192,`hasClass()`/`getClass()` instead of `class_exists()`. Runtime dependency
+larastan/larastan,AGENTS.md,193,checks for Larastan's own dependencies may use `class_exists()`.
+larastan/larastan,AGENTS.md,235,injection; constructor injection creates a circular dependency.
+larastan/larastan,AGENTS.md,244,stored operand. Otherwise template substitution or dependency tracking can
+nWidart/laravel-modules,AGENTS.md,17,composer update-snapshots           # regenerate spatie snapshot files after intended output changes
+nWidart/laravel-modules,AGENTS.md,18,composer update-snapshots -- tests/Commands/Make/ControllerMakeCommandTest.php   # one test path only
+nWidart/laravel-modules,AGENTS.md,97,"- Snapshots live in `__snapshots__/` next to each test. Update them with `composer update-snapshots` only when the output change is intended, and review the diff."
+codeigniter4/CodeIgniter4,AGENTS.md,105,- Dependencies should be injectable. When a framework service is used as a
+codeigniter4/CodeIgniter4,AGENTS.md,107,- Do not add or update a Composer dependency unless the task explicitly
+vimeo/psalm,AGENTS.md,80,get a PR to psalm/psalm-plugin-api that bumps its version and adds the changelog entry.
+vimeo/psalm,AGENTS.md,92,"plugin you changed (fixture/CI/dependency-only changes too), following each repo's"
+vimeo/psalm,AGENTS.md,146,at once. Parallel agents serialize on the lock file `/tmp/psalm-self-analysis.lock`
+laravel/socialite,resources/boost/skills/socialite-development/SKILL.md,26,- Installed via `composer require socialiteproviders/{name}`
+openemr/openemr,AGENTS.md,264,composer update-twig-fixtures       # on host
+openemr/openemr,AGENTS.md,281,composer update-layout-field-fixtures       # on host
+openemr/openemr,AGENTS.md,377,composer require-checker             # Detect undeclared dependencies
+openemr/openemr,AGENTS.md,460,"or passed it, bump to the next number above master's. If another open PR"
+openemr/openemr,AGENTS.md,461,"also bumps it, agree with its author which one merges first. A site"
+openemr/openemr,AGENTS.md,588,### Dependency Injection
+openemr/openemr,AGENTS.md,590,Inject all dependencies through the constructor. Never use `new` for
+openemr/openemr,AGENTS.md,593,dependencies.
+openemr/openemr,AGENTS.md,595,- **Interface-based dependencies** for cross-boundary code. Use concrete types
+openemr/openemr,AGENTS.md,761,- `chore(deps): bump monolog/monolog to 3.10.0`
+openemr/openemr,AGENTS.md,810,"Dependencies point one way: a module reaches core by subscribing to an event,"
+openemr/openemr,AGENTS.md,825,"the exception, because no analyzer resolves a string as a dependency."

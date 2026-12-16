@@ -1,0 +1,14 @@
+Repos checked (agent commits in the latest 100): 73
+Commits scanned per repo: up to 300 (median 300)
+
+A. Instruction files in the past
+  repos where an instruction-file path has past commits: 1
+  paths found: CLAUDE.md: 1, .github/copilot-instructions.md: 1, .claude: 1
+
+B. Agent commits in these repos
+  agent commits read: 1250 across 73 repos
+  touching a package manifest or lockfile: 81 (6%)
+  touching Docker or CI files: 108 (9%)
+  message mentions dependencies (keywords): 66 (5%)
+  repos with at least one agent commit on a package manifest: 33 of 73
+  manifest commits by manager: composer: 62, npm: 20, pnpm: 1

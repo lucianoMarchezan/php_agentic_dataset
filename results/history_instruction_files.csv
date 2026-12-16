@@ -1,0 +1,4 @@
+﻿repo,path,commits_touching,first_commit_date,last_commit_date,first_sha,last_sha,url
+alexjustesen/speedtest-tracker,CLAUDE.md,7,2025-11-01,2025-11-20,249df69,1f9c9c4,https://github.com/alexjustesen/speedtest-tracker/commit/1f9c9c4cdd23efcf25fd95a406696da3441c2a1e
+alexjustesen/speedtest-tracker,.github/copilot-instructions.md,6,2025-11-01,2025-11-20,249df69,1f9c9c4,https://github.com/alexjustesen/speedtest-tracker/commit/1f9c9c4cdd23efcf25fd95a406696da3441c2a1e
+alexjustesen/speedtest-tracker,.claude,2,2025-10-31,2025-11-01,3005acf,249df69,https://github.com/alexjustesen/speedtest-tracker/commit/249df69829bc5533bb4c958d388c0c9aba1b4fd8
