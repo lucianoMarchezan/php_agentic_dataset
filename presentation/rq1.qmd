@@ -1,0 +1,106 @@
+---
+title: "RQ1: Are agents instructed to manage dependencies?"
+subtitle: "PHP dependency agentic management study"
+author: "Luciano"
+format:
+  revealjs:
+    theme: simple
+    css: styles.css
+    embed-resources: true
+    slide-number: true
+    width: 1280
+    height: 720
+---
+
+## How the data was collected
+
+- **100 large PHP projects** from the dataset, each with signs of AI agent use
+- **GitHub API**: instruction files (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, …) and the latest 100 commits
+- **Dependency guidance**: keyword match on dependency terms in instruction files
+- **Agent dependency commits**: agent commits (recent history) touching manifests, Docker/CI files, or mentioning dependencies
+
+## Project kinds
+
+![](figures/01_project_kinds.png){fig-alt="Project kinds"}
+
+::: shows
+Agent commits: any of the repo's latest 100 commits whose author or committer login/email, or a `Co-authored-by` trailer, matches a known agent (Copilot, Claude, Codex, Devin, Cursor…). Instruction file: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `copilot-instructions.md`, `.cursorrules`, `.cursor/rules/*` and similar.
+:::
+
+## Guidance by project kind
+
+![](figures/02_guidance_by_kind.png)
+
+::: shows
+Mentions dependencies = the instruction file contains a dependency keyword (e.g. dependenc*, lockfile, composer.lock, renovate, dependabot, bump, composer update/require). Done using keyword match.
+:::
+
+## Type of dependency guidance
+
+![](figures/03_guidance_type.png)
+
+::: shows
+Type = which keyword group matched: update/bump, install/add commands, lockfiles/manifests, policy/tooling (Renovate, Dependabot, audit), or any other dependency mention. A repo can fall in several types.
+:::
+
+## Guidance type by project kind
+
+![](figures/04_type_by_kind.png)
+
+::: shows
+Same keyword groups as the previous slide, split by project kind. The 37 repos without an instruction file have no guidance by construction.
+:::
+
+## Guidance by instruction file type
+
+![](figures/05_by_file_type.png)
+
+::: shows
+Each repo counted once per instruction file type it has, using the same keyword match.
+:::
+
+## Guidance in context
+
+:::: {.columns}
+::: {.column width="50%"}
+![](figures/06_update_tooling.png)
+:::
+::: {.column width="50%"}
+![](figures/07_package_manager.png)
+:::
+::::
+
+::: shows
+Package manager detected from manifest file names (composer.json, package.json, …); Docker and GitHub Actions are not counted. Guidance mentions it if the file names the manager or its commands.
+:::
+
+## Guidance and agent activity
+
+![](figures/08_agent_dep_commits.png)
+
+::: shows
+Up to 300 recent commits per repo; up to 60 agent commits read in detail. A commit counts if it changes a package manifest (composer.json/lock, package.json…). Lower bound: some agent commits are missed.
+:::
+
+## Where evidence was found
+
+![](figures/09_evidence_source.png)
+
+::: shows
+Instruction file = keyword match as before. Agent commits = at least one agent commit touching dependency files or mentioning dependencies. Both, one or neither source.
+:::
+
+## Type of evidence by project kind
+
+![](figures/10_evidence_type_by_kind.png)
+
+::: shows
+Left: keyword groups in instruction files. Right: what agent commits touched (Composer manifest, other manifest, Docker/CI files) or dependency wording in the message.
+:::
+
+## Takeaways and limits
+
+- 62 of 100 projects have an instruction file; about 2 in 3 mention dependencies
+- Most mentions are general; explicit update rules are far fewer (about 18% by a rough estimate)
+- Guidance does not clearly go with more agent dependency commits (61% vs 62%)
+- Keyword matching overstates guidance; agent commit counts are lower bounds
