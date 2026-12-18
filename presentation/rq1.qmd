@@ -1,6 +1,6 @@
 ---
 title: "RQ1: Are agents instructed to manage dependencies?"
-subtitle: "PHP dependency agentic management study"
+subtitle: "also RQ2: To what extent do agents commit changes in the manifest files?"
 author: "Luciano (Still not official SPARK member)"
 format:
   revealjs:
